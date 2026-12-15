@@ -1,0 +1,14 @@
+# Segredos
+.env
+
+# Material de estudo (fora do Git)
+PLANO.md
+docs/estudo/
+
+# Saída de build do .NET
+bin/
+obj/
+
+# Arquivos do Visual Studio / VS Code
+.vs/
+*.user

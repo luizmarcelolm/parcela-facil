@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ParcelaFacil.Api/ParcelaFacil.Api.csproj" />
+  <Project Path="ParcelaFacil.Tests/ParcelaFacil.Tests.csproj" />
+</Solution>
