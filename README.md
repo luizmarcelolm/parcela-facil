@@ -1,12 +1,37 @@
 # ParcelaFácil
 
-Plataforma de venda de cursos online **parcelados no Pix ou no boleto**, com um painel para acompanhar os recebimentos.
+> **Projeto de estudo para portfólio.** Não é um produto nem um serviço comercial: é um exercício completo, do banco ao deploy, para praticar **boas práticas de desenvolvimento full stack**.
 
-## O problema que resolve
+Uma aplicação para **parcelar cursos online no Pix ou no boleto** e acompanhar as parcelas num painel. Escolhi esse domínio porque ele tem regras de negócio reais e interessantes de implementar: dinheiro, divisão de valores, datas de vencimento, atraso e indicadores.
 
-Muita gente quer fazer um curso mas **não tem cartão de crédito**, ou não tem **limite** no cartão. Sem cartão, normalmente só sobra pagar à vista.
+## O que pratiquei neste projeto
 
-No ParcelaFácil o aluno compra em até **12 parcelas no Pix ou no boleto**, sem cartão. Para quem vende, o sistema gera as parcelas com os vencimentos, mostra quais já foram pagas, quais estão pendentes e quais estão **atrasadas**, e resume tudo num dashboard.
+| Tema | Como aparece no projeto |
+|---|---|
+| **API REST** | ASP.NET Core com controllers, rotas `GET`/`POST`/`PATCH`, códigos HTTP corretos (`201`, `400`, `404`) e DTOs separando o formato da API das tabelas |
+| **Arquitetura em camadas** | Controller → Service → Repository → banco, cada camada com uma responsabilidade |
+| **Banco de dados e ORM** | PostgreSQL com Entity Framework Core: relacionamentos, índice único, migrations e seed |
+| **Regras de negócio** | Geração de parcelas sem perder centavos, limites de parcelas, status "atrasada" calculado e indicadores por período |
+| **Testes automatizados** | Testes unitários das regras (xUnit) e um teste ponta a ponta do fluxo principal no navegador (Playwright) |
+| **Front-end** | React + TypeScript, componentes reutilizáveis, estados de carregando e erro, tema claro/escuro e gráfico acessível (com visão em tabela) |
+| **Segurança básica** | Segredos em variáveis de ambiente (nunca no código) e CORS liberando só o endereço do front |
+| **Deploy** | API em contêiner Docker no Render, front no Vercel e banco gerenciado no Neon |
+| **Organização** | Monorepo, uma branch por etapa, commits no padrão Conventional Commits e merge na `main` ao fim de cada etapa |
+
+## O contexto do domínio
+
+Muita gente quer fazer um curso mas **não tem cartão de crédito**, ou não tem **limite** no cartão. Uma alternativa que existe no mercado é parcelar no **Pix ou no boleto**. Usei esse cenário como base para o exercício:
+- o aluno compra em até **12 parcelas**, sem cartão;
+- o sistema gera as parcelas com os vencimentos;
+- o painel mostra o que foi pago, o que está pendente e o que está **atrasado**.
+
+## Limites do projeto (de propósito)
+
+Para manter o foco no que eu queria praticar, algumas coisas ficaram de fora:
+- **Pagamento simulado:** não há geração de Pix ou boleto, nem integração com banco ou gateway. A parcela é marcada como paga por um botão.
+- **Sem login:** não há autenticação nem perfis de usuário. Todas as telas ficam abertas.
+- **Dados fictícios:** cursos, alunos e compras vêm de um seed de exemplo.
+- **Hospedagem gratuita:** Render, Vercel e Neon nos planos grátis. A API "dorme" sem uso.
 
 ## Prints
 
@@ -21,7 +46,7 @@ No ParcelaFácil o aluno compra em até **12 parcelas no Pix ou no boleto**, sem
 
 O plano grátis do Render "dorme" depois de um tempo sem uso: o primeiro acesso pode demorar até cerca de 1 minuto.
 
-## Funcionalidades
+## O que a aplicação faz
 
 - **Dashboard:** total vendido, recebido, a receber e atrasado; quantidade de compras e de novos alunos; filtro por dia, semana, mês ou ano; gráfico mensal de recebido × a receber (com a opção "Ver dados em tabela").
 - **Cursos:** 6 cursos em cards. Ao clicar, abre o modal de compra com os dados do aluno, Pix ou boleto, número de parcelas e a **simulação** das parcelas com os vencimentos.
