@@ -48,7 +48,7 @@ O plano grátis do Render "dorme" depois de um tempo sem uso: o primeiro acesso 
 
 ## O que a aplicação faz
 
-- **Dashboard:** total vendido, recebido, a receber e atrasado; quantidade de compras e de novos alunos; filtro por dia, semana, mês ou ano; gráfico mensal de recebido × a receber (com a opção "Ver dados em tabela").
+- **Dashboard:** total vendido, recebido, a receber e atrasado; quantidade de compras e de novos alunos; filtro por dia, semana, mês ou ano; gráfico mensal de recebido × a receber (com a opção "Ver dados em tabela"); botão **Atualizar** e atualização automática ao voltar para a aba do navegador.
 - **Cursos:** 6 cursos em cards. Ao clicar, abre o modal de compra com os dados do aluno, Pix ou boleto, número de parcelas e a **simulação** das parcelas com os vencimentos.
 - **Compras:** lista de alunos com busca por nome, CPF, e-mail ou telefone. Ao clicar no aluno, aparecem as compras e as parcelas com o status (**Paga**, **Pendente**, **Atrasada**) e o botão **Marcar como paga**.
 - **Tema claro/escuro**, com a escolha salva no navegador.
