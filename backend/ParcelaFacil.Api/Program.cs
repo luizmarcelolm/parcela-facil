@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using ParcelaFacil.Api.Data;
+using ParcelaFacil.Api.Repositories;
+using ParcelaFacil.Api.Services;
 
 // Lê o arquivo .env (procurando também nas pastas acima) e joga cada linha
 // nas variáveis de ambiente. Assim DATABASE_URL e FRONTEND_URL ficam disponíveis
@@ -15,6 +17,14 @@ var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
 // Registra o AppDbContext usando PostgreSQL (Npgsql).
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString));
+
+// Repositories e Services: "Scoped" = uma instância nova por requisição,
+// igual ao AppDbContext que eles usam.
+builder.Services.AddScoped<CursoRepository>();
+builder.Services.AddScoped<AlunoRepository>();
+builder.Services.AddScoped<CompraRepository>();
+builder.Services.AddScoped<CursoService>();
+builder.Services.AddScoped<AlunoService>();
 
 // Registra os controllers (classes da pasta Controllers).
 builder.Services.AddControllers();

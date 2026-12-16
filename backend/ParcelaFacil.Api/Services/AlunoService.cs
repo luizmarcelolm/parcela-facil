@@ -1,0 +1,77 @@
+using ParcelaFacil.Api.DTOs;
+using ParcelaFacil.Api.Models;
+using ParcelaFacil.Api.Repositories;
+
+namespace ParcelaFacil.Api.Services;
+
+// Regras ligadas a alunos e às compras deles.
+public class AlunoService
+{
+    private readonly AlunoRepository _alunoRepository;
+    private readonly CompraRepository _compraRepository;
+
+    public AlunoService(AlunoRepository alunoRepository, CompraRepository compraRepository)
+    {
+        _alunoRepository = alunoRepository;
+        _compraRepository = compraRepository;
+    }
+
+    // Lista os alunos, filtrando pela busca (nome, CPF, e-mail ou telefone).
+    public async Task<List<AlunoDto>> ListarAsync(string? busca)
+    {
+        var alunos = await _alunoRepository.ListarAsync(busca);
+
+        return alunos
+            .Select(a => new AlunoDto(a.Id, a.Nome, a.Cpf, a.Email, a.Telefone, a.CriadoEm))
+            .ToList();
+    }
+
+    // Compras do aluno com as parcelas.
+    // Retorna null se o aluno não existe (o controller transforma em 404).
+    public async Task<List<CompraDto>?> ListarComprasAsync(int alunoId)
+    {
+        if (!await _alunoRepository.ExisteAsync(alunoId))
+        {
+            return null;
+        }
+
+        var compras = await _compraRepository.ListarPorAlunoAsync(alunoId);
+        var hoje = DateOnly.FromDateTime(DateTime.UtcNow);
+
+        return compras
+            .Select(c => new CompraDto(
+                c.Id,
+                c.CursoId,
+                c.Curso.Nome,
+                c.ValorTotalCentavos,
+                c.NumeroParcelas,
+                c.FormaPagamento.ToString(),
+                c.DataCompra,
+                c.Parcelas
+                    .Select(p => new ParcelaDto(
+                        p.Id,
+                        p.Numero,
+                        p.ValorCentavos,
+                        p.Vencimento,
+                        CalcularStatus(p, hoje),
+                        p.DataPagamento))
+                    .ToList()))
+            .ToList();
+    }
+
+    // "Atrasada" não é salva no banco: é Pendente com vencimento antes de hoje.
+    public static string CalcularStatus(Parcela parcela, DateOnly hoje)
+    {
+        if (parcela.Status == StatusParcela.Paga)
+        {
+            return "Paga";
+        }
+
+        if (parcela.Vencimento < hoje)
+        {
+            return "Atrasada";
+        }
+
+        return "Pendente";
+    }
+}

@@ -1,5 +1,21 @@
 @ParcelaFacil.Api_HostAddress = http://localhost:5000
 
+### API no ar?
 GET {{ParcelaFacil.Api_HostAddress}}/api/health
+
+### Lista os 6 cursos
+GET {{ParcelaFacil.Api_HostAddress}}/api/cursos
+
+### Lista todos os alunos
+GET {{ParcelaFacil.Api_HostAddress}}/api/alunos
+
+### Busca alunos por nome, CPF, e-mail ou telefone
+GET {{ParcelaFacil.Api_HostAddress}}/api/alunos?busca=ana
+
+### Compras do aluno 1 com as parcelas
+GET {{ParcelaFacil.Api_HostAddress}}/api/alunos/1/compras
+
+### Aluno que não existe → 404
+GET {{ParcelaFacil.Api_HostAddress}}/api/alunos/9999/compras
 
 ###
