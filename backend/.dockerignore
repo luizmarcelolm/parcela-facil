@@ -1,0 +1,15 @@
+# O que NÃO entra na imagem Docker.
+
+# Segredos: as variáveis vêm do painel do Render, nunca de um arquivo na imagem.
+.env
+
+# Saídas de compilação (a imagem compila do zero).
+**/bin/
+**/obj/
+
+# Testes não vão para produção.
+ParcelaFacil.Tests/
+
+# Arquivos do editor.
+.vs/
+*.user
