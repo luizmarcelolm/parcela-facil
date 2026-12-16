@@ -14,18 +14,35 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = Environment.GetEnvironmentVariable("DATABASE_URL")
     ?? throw new InvalidOperationException("A variável DATABASE_URL não foi definida.");
 
+// Endereço do front (ex.: http://localhost:5173 ou o link do Vercel).
+var frontendUrl = Environment.GetEnvironmentVariable("FRONTEND_URL")
+    ?? throw new InvalidOperationException("A variável FRONTEND_URL não foi definida.");
+
 // Registra o AppDbContext usando PostgreSQL (Npgsql).
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(connectionString));
+
+// CORS: o navegador só deixa o front (outro endereço) chamar a API
+// se a API disser que aquele endereço é permitido. Aqui liberamos só o FRONTEND_URL.
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+        policy.WithOrigins(frontendUrl)
+            .AllowAnyHeader()
+            .AllowAnyMethod());
+});
 
 // Repositories e Services: "Scoped" = uma instância nova por requisição,
 // igual ao AppDbContext que eles usam.
 builder.Services.AddScoped<CursoRepository>();
 builder.Services.AddScoped<AlunoRepository>();
 builder.Services.AddScoped<CompraRepository>();
+builder.Services.AddScoped<ParcelaRepository>();
 builder.Services.AddScoped<CursoService>();
 builder.Services.AddScoped<AlunoService>();
 builder.Services.AddScoped<CompraService>();
+builder.Services.AddScoped<ParcelaService>();
+builder.Services.AddScoped<DashboardService>();
 
 // Registra os controllers (classes da pasta Controllers).
 builder.Services.AddControllers();
@@ -42,6 +59,9 @@ using (var scope = app.Services.CreateScope())
 
 // Serve os arquivos da pasta wwwroot (ex.: /cursos/excel.svg, as imagens dos cursos).
 app.UseStaticFiles();
+
+// Aplica a política de CORS definida acima.
+app.UseCors();
 
 // Liga as rotas definidas nos controllers (ex.: GET /api/health).
 app.MapControllers();

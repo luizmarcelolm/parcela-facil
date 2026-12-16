@@ -35,6 +35,18 @@ Content-Type: application/json
   "aluno": { "nome": "Ana Souza", "cpf": "12345678900", "email": "ana@email.com", "telefone": "12999990000" }
 }
 
+### Marca a parcela 19 como paga (na 2ª vez → 400 "Esta parcela já está paga.")
+PATCH {{ParcelaFacil.Api_HostAddress}}/api/parcelas/19/pagar
+
+### Parcela que não existe → 404
+PATCH {{ParcelaFacil.Api_HostAddress}}/api/parcelas/99999/pagar
+
+### Dashboard do mês (troque por dia, semana ou ano)
+GET {{ParcelaFacil.Api_HostAddress}}/api/dashboard?periodo=mes
+
+### Período inválido → 400
+GET {{ParcelaFacil.Api_HostAddress}}/api/dashboard?periodo=hora
+
 ### Forma de pagamento inválida → 400
 POST {{ParcelaFacil.Api_HostAddress}}/api/compras
 Content-Type: application/json

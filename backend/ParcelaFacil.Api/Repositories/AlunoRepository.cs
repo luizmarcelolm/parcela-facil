@@ -43,6 +43,12 @@ public class AlunoRepository
         return await _db.Alunos.AnyAsync(a => a.Id == id);
     }
 
+    // Quantos alunos foram cadastrados dentro do intervalo [inicio, fim).
+    public async Task<int> ContarCriadosNoPeriodoAsync(DateTime inicio, DateTime fim)
+    {
+        return await _db.Alunos.CountAsync(a => a.CriadoEm >= inicio && a.CriadoEm < fim);
+    }
+
     // O aluno com esse CPF, ou null se não existir.
     public async Task<Aluno?> BuscarPorCpfAsync(string cpf)
     {

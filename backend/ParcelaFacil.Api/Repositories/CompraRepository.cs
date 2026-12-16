@@ -26,6 +26,14 @@ public class CompraRepository
             .ToListAsync();
     }
 
+    // Compras com DataCompra dentro do intervalo [inicio, fim).
+    public async Task<List<Compra>> ListarNoPeriodoAsync(DateTime inicio, DateTime fim)
+    {
+        return await _db.Compras
+            .Where(c => c.DataCompra >= inicio && c.DataCompra < fim)
+            .ToListAsync();
+    }
+
     // Salva a compra. O EF também insere o que estiver ligado a ela e ainda não
     // existir no banco: as parcelas e, se for novo, o aluno.
     public async Task AdicionarAsync(Compra compra)
