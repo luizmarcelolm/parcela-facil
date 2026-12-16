@@ -16,10 +16,8 @@ No ParcelaFácil o aluno compra em até **12 parcelas no Pix ou no boleto**, sem
 
 ## Links
 
-> ⚠️ **A preencher após o deploy.**
-
-- **Aplicação (Vercel):** _a preencher_
-- **API (Render):** _a preencher_ (ex.: `/api/health` responde `ok`)
+- **Aplicação (Vercel):** https://frontend-parcela-facil.vercel.app
+- **API (Render):** https://parcela-facil.onrender.com (ex.: [`/api/health`](https://parcela-facil.onrender.com/api/health) responde `ok` e [`/api/cursos`](https://parcela-facil.onrender.com/api/cursos) lista os cursos)
 
 O plano grátis do Render "dorme" depois de um tempo sem uso: o primeiro acesso pode demorar até cerca de 1 minuto.
 
