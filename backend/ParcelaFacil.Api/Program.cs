@@ -21,6 +21,17 @@ builder.Services.AddControllers();
 
 var app = builder.Build();
 
+// Popula o banco com os dados iniciais (só se a tabela de cursos estiver vazia).
+// O AppDbContext é "scoped" (um por requisição), então criamos um escopo só para o seed.
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    Seed.Executar(db);
+}
+
+// Serve os arquivos da pasta wwwroot (ex.: /cursos/excel.svg, as imagens dos cursos).
+app.UseStaticFiles();
+
 // Liga as rotas definidas nos controllers (ex.: GET /api/health).
 app.MapControllers();
 
