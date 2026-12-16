@@ -2,7 +2,7 @@
 
 > **Projeto de estudo para portfólio.** Não é um produto nem um serviço comercial: é um exercício completo, do banco ao deploy, para praticar **boas práticas de desenvolvimento full stack**.
 
-Uma aplicação para **parcelar cursos online no Pix ou no boleto** e acompanhar as parcelas num painel. Escolhi esse domínio porque ele tem regras de negócio reais e interessantes de implementar: dinheiro, divisão de valores, datas de vencimento, atraso e indicadores.
+Uma aplicação para **parcelar cursos online no Pix ou no boleto** e acompanhar as parcelas num painel. Escolhi esse tema porque ele tem regras de negócio reais e interessantes de implementar: dinheiro, divisão de valores, datas de vencimento, atraso e indicadores.
 
 ## O que pratiquei neste projeto
 
@@ -18,7 +18,7 @@ Uma aplicação para **parcelar cursos online no Pix ou no boleto** e acompanhar
 | **Deploy** | API em contêiner Docker no Render, front no Vercel e banco gerenciado no Neon |
 | **Organização** | Monorepo, uma branch por etapa, commits no padrão Conventional Commits e merge na `main` ao fim de cada etapa |
 
-## O contexto do domínio
+## Por que escolhi esse tema
 
 Muita gente quer fazer um curso mas **não tem cartão de crédito**, ou não tem **limite** no cartão. Uma alternativa que existe no mercado é parcelar no **Pix ou no boleto**. Usei esse cenário como base para o exercício:
 - o aluno compra em até **12 parcelas**, sem cartão;
