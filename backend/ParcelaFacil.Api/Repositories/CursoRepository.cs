@@ -21,4 +21,10 @@ public class CursoRepository
             .OrderBy(c => c.Id)
             .ToListAsync();
     }
+
+    // Um curso pelo Id, ou null se não existir.
+    public async Task<Curso?> BuscarPorIdAsync(int id)
+    {
+        return await _db.Cursos.FirstOrDefaultAsync(c => c.Id == id);
+    }
 }

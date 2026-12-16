@@ -42,4 +42,10 @@ public class AlunoRepository
     {
         return await _db.Alunos.AnyAsync(a => a.Id == id);
     }
+
+    // O aluno com esse CPF, ou null se não existir.
+    public async Task<Aluno?> BuscarPorCpfAsync(string cpf)
+    {
+        return await _db.Alunos.FirstOrDefaultAsync(a => a.Cpf == cpf);
+    }
 }

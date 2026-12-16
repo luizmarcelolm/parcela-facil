@@ -25,6 +25,7 @@ builder.Services.AddScoped<AlunoRepository>();
 builder.Services.AddScoped<CompraRepository>();
 builder.Services.AddScoped<CursoService>();
 builder.Services.AddScoped<AlunoService>();
+builder.Services.AddScoped<CompraService>();
 
 // Registra os controllers (classes da pasta Controllers).
 builder.Services.AddControllers();

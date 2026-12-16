@@ -25,4 +25,12 @@ public class CompraRepository
             .OrderByDescending(c => c.DataCompra)
             .ToListAsync();
     }
+
+    // Salva a compra. O EF também insere o que estiver ligado a ela e ainda não
+    // existir no banco: as parcelas e, se for novo, o aluno.
+    public async Task AdicionarAsync(Compra compra)
+    {
+        _db.Compras.Add(compra);
+        await _db.SaveChangesAsync();
+    }
 }

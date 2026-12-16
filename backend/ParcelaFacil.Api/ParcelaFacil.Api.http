@@ -18,4 +18,32 @@ GET {{ParcelaFacil.Api_HostAddress}}/api/alunos/1/compras
 ### Aluno que não existe → 404
 GET {{ParcelaFacil.Api_HostAddress}}/api/alunos/9999/compras
 
+### Simula 10 parcelas do curso 1 (não salva nada)
+GET {{ParcelaFacil.Api_HostAddress}}/api/compras/simulacao?cursoId=1&parcelas=10
+
+### Simulação com 13 parcelas → 400
+GET {{ParcelaFacil.Api_HostAddress}}/api/compras/simulacao?cursoId=1&parcelas=13
+
+### Cria uma compra (aluno novo ou existente pelo CPF) → 201
+POST {{ParcelaFacil.Api_HostAddress}}/api/compras
+Content-Type: application/json
+
+{
+  "cursoId": 1,
+  "numeroParcelas": 10,
+  "formaPagamento": "Pix",
+  "aluno": { "nome": "Ana Souza", "cpf": "12345678900", "email": "ana@email.com", "telefone": "12999990000" }
+}
+
+### Forma de pagamento inválida → 400
+POST {{ParcelaFacil.Api_HostAddress}}/api/compras
+Content-Type: application/json
+
+{
+  "cursoId": 1,
+  "numeroParcelas": 3,
+  "formaPagamento": "Cartao",
+  "aluno": { "nome": "Ana Souza", "cpf": "12345678900", "email": "ana@email.com", "telefone": "12999990000" }
+}
+
 ###

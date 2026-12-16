@@ -1,4 +1,5 @@
 using ParcelaFacil.Api.Models;
+using ParcelaFacil.Api.Services;
 
 namespace ParcelaFacil.Api.Data;
 
@@ -137,32 +138,16 @@ public static class Seed
             ValorTotalCentavos = curso.PrecoCentavos, // copiado do preço do curso
             NumeroParcelas = numeroParcelas,
             FormaPagamento = formaPagamento,
-            DataCompra = dataCompra
+            DataCompra = dataCompra,
+            // Mesma regra de negócio usada no POST /api/compras.
+            Parcelas = CompraService.GerarParcelas(curso.PrecoCentavos, numeroParcelas, dataCompra)
         };
 
-        // Regra de negócio: divisão inteira, sobra na 1ª parcela,
-        // vencimento da parcela n = data da compra + n meses.
-        var valorBase = compra.ValorTotalCentavos / numeroParcelas;
-        var sobra = compra.ValorTotalCentavos % numeroParcelas;
-
-        for (var numero = 1; numero <= numeroParcelas; numero++)
+        // As primeiras "parcelasPagas" parcelas foram pagas no dia do vencimento.
+        foreach (var parcela in compra.Parcelas.Where(p => p.Numero <= parcelasPagas))
         {
-            var parcela = new Parcela
-            {
-                Numero = numero,
-                ValorCentavos = numero == 1 ? valorBase + sobra : valorBase,
-                Vencimento = DateOnly.FromDateTime(dataCompra).AddMonths(numero),
-                Status = StatusParcela.Pendente
-            };
-
-            // As primeiras "parcelasPagas" parcelas foram pagas no dia do vencimento.
-            if (numero <= parcelasPagas)
-            {
-                parcela.Status = StatusParcela.Paga;
-                parcela.DataPagamento = parcela.Vencimento.ToDateTime(new TimeOnly(12, 0), DateTimeKind.Utc);
-            }
-
-            compra.Parcelas.Add(parcela);
+            parcela.Status = StatusParcela.Paga;
+            parcela.DataPagamento = parcela.Vencimento.ToDateTime(new TimeOnly(12, 0), DateTimeKind.Utc);
         }
 
         return compra;

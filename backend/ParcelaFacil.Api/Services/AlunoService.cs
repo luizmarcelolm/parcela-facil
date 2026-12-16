@@ -39,24 +39,32 @@ public class AlunoService
         var hoje = DateOnly.FromDateTime(DateTime.UtcNow);
 
         return compras
-            .Select(c => new CompraDto(
-                c.Id,
-                c.CursoId,
-                c.Curso.Nome,
-                c.ValorTotalCentavos,
-                c.NumeroParcelas,
-                c.FormaPagamento.ToString(),
-                c.DataCompra,
-                c.Parcelas
-                    .Select(p => new ParcelaDto(
-                        p.Id,
-                        p.Numero,
-                        p.ValorCentavos,
-                        p.Vencimento,
-                        CalcularStatus(p, hoje),
-                        p.DataPagamento))
-                    .ToList()))
+            .Select(c => CompraParaDto(c, hoje))
             .ToList();
+    }
+
+    // Converte uma compra (com Curso e Parcelas carregados) para o formato de saída.
+    // Também usado pelo CompraService para devolver a compra recém-criada.
+    public static CompraDto CompraParaDto(Compra compra, DateOnly hoje)
+    {
+        return new CompraDto(
+            compra.Id,
+            compra.CursoId,
+            compra.Curso.Nome,
+            compra.ValorTotalCentavos,
+            compra.NumeroParcelas,
+            compra.FormaPagamento.ToString(),
+            compra.DataCompra,
+            compra.Parcelas
+                .OrderBy(p => p.Numero)
+                .Select(p => new ParcelaDto(
+                    p.Id,
+                    p.Numero,
+                    p.ValorCentavos,
+                    p.Vencimento,
+                    CalcularStatus(p, hoje),
+                    p.DataPagamento))
+                .ToList());
     }
 
     // "Atrasada" não é salva no banco: é Pendente com vencimento antes de hoje.
