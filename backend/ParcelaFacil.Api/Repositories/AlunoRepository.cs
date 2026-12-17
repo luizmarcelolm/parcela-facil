@@ -54,4 +54,25 @@ public class AlunoRepository
     {
         return await _db.Alunos.FirstOrDefaultAsync(a => a.Cpf == cpf);
     }
+
+    // Apaga o aluno junto com as compras e as parcelas dele.
+    // Devolve false se o aluno não existir.
+    public async Task<bool> ExcluirAsync(int id)
+    {
+        // Carrega compras e parcelas para o EF apagar tudo junto
+        // (no Postgres a migration já tem "cascade", mas assim funciona em qualquer banco).
+        var aluno = await _db.Alunos
+            .Include(a => a.Compras)
+            .ThenInclude(c => c.Parcelas)
+            .FirstOrDefaultAsync(a => a.Id == id);
+
+        if (aluno == null)
+        {
+            return false;
+        }
+
+        _db.Alunos.Remove(aluno);
+        await _db.SaveChangesAsync();
+        return true;
+    }
 }

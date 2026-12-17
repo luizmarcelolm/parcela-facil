@@ -43,6 +43,13 @@ public class AlunoService
             .ToList();
     }
 
+    // Apaga o aluno com as compras e parcelas dele.
+    // Retorna false se o aluno não existe (o controller transforma em 404).
+    public async Task<bool> ExcluirAsync(int alunoId)
+    {
+        return await _alunoRepository.ExcluirAsync(alunoId);
+    }
+
     // Converte uma compra (com Curso e Parcelas carregados) para o formato de saída.
     // Também usado pelo CompraService para devolver a compra recém-criada.
     public static CompraDto CompraParaDto(Compra compra, DateOnly hoje)

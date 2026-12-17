@@ -178,6 +178,7 @@ erDiagram
 | GET | `/api/alunos?busca=ana` | Lista alunos; busca por nome, CPF, e-mail ou telefone |
 | GET | `/api/alunos/{id}/compras` | Compras do aluno com as parcelas |
 | PATCH | `/api/parcelas/{id}/pagar` | Marca a parcela como paga |
+| DELETE | `/api/alunos/{id}` | Apaga o aluno com as compras e parcelas dele. **Só em desenvolvimento**: usada pelo teste ponta a ponta para limpar o banco; em produção responde 404 |
 | GET | `/api/dashboard?periodo=mes` | Números do dashboard (`dia`, `semana`, `mes`, `ano`) |
 
 Exemplo de corpo do `POST /api/compras`:
@@ -261,6 +262,7 @@ Testes das regras de negócio, sem precisar de banco (usam o banco em memória d
 - os vencimentos são mês a mês, e 13 parcelas dão erro;
 - um CPF existente reutiliza o aluno;
 - pagar uma parcela, pagar duas vezes dá erro, e parcela inexistente;
+- apagar um aluno apaga junto as compras e parcelas dele;
 - o cálculo de "Atrasada";
 - os totais do dashboard, o início de cada período e o gráfico de 12 meses.
 
@@ -272,7 +274,7 @@ npx playwright install chromium   # só na primeira vez
 npx playwright test
 ```
 
-O teste abre **Cursos**, compra um curso em **3x no Pix**, vai em **Compras**, busca o aluno, marca a **1ª parcela como paga** e confere o status **Paga**. O Playwright sobe a API e o front sozinho, se ainda não estiverem rodando. Como usa o banco real do `.env`, cada execução cria um aluno "Teste Playwright".
+O teste abre **Cursos**, compra um curso em **3x no Pix**, vai em **Compras**, busca o aluno, marca a **1ª parcela como paga** e confere o status **Paga**. O Playwright sobe a API e o front sozinho, se ainda não estiverem rodando. Como usa o banco real do `.env`, o teste cria um aluno "Teste Playwright" e, ao terminar (passando ou falhando), **apaga esse aluno** com a compra e as parcelas pela rota `DELETE /api/alunos/{id}`, deixando o banco como estava.
 
 ## Deploy
 

@@ -1,14 +1,35 @@
 import { expect, test } from '@playwright/test'
 
+// Endereço da API local (o mesmo que o playwright.config.ts sobe com "dotnet run").
+const API_URL = 'http://localhost:5000'
+
+// O CPF é gerado a partir do horário para cada execução ter um aluno novo.
+const cpf = String(Date.now()).slice(-11) // 11 números diferentes a cada execução
+const nome = 'Teste Playwright'
+
+// Roda depois do teste, passe ele ou não: apaga do banco o aluno criado
+// (a API apaga junto a compra e as parcelas dele).
+// "request" faz chamadas HTTP direto para a API, sem abrir o navegador.
+test.afterEach(async ({ request }) => {
+  // A API apaga por id, mas o teste só conhece o CPF: busca o aluno primeiro.
+  const busca = await request.get(`${API_URL}/api/alunos?busca=${cpf}`)
+  const alunos: { id: number; cpf: string }[] = await busca.json()
+  const aluno = alunos.find((a) => a.cpf === cpf)
+
+  // Se o teste falhou antes de confirmar a compra, o aluno não existe: nada a apagar.
+  if (!aluno) return
+
+  const exclusao = await request.delete(`${API_URL}/api/alunos/${aluno.id}`)
+  // 204 = apagado. Se vier 404 aqui, a API provavelmente não está em Development.
+  expect(exclusao.status()).toBe(204)
+})
+
 // Fluxo completo, como um usuário faria:
 // Cursos → comprar em 3x no Pix → Compras → buscar o aluno → pagar a 1ª parcela → ver "Paga".
 //
-// Atenção: usa a API e o banco reais, então cada execução cria uma compra de verdade.
-// O CPF é gerado a partir do horário para cada execução ter um aluno novo.
+// Atenção: usa a API e o banco reais, então cria uma compra de verdade.
+// Por isso, no fim (mesmo se o teste falhar), o afterEach acima apaga o aluno criado.
 test('compra em 3x no Pix e pagamento da 1ª parcela', async ({ page }) => {
-  const cpf = String(Date.now()).slice(-11) // 11 números diferentes a cada execução
-  const nome = 'Teste Playwright'
-
   await page.goto('/')
 
   // 1. Aba Cursos → abre o modal de compra do primeiro curso

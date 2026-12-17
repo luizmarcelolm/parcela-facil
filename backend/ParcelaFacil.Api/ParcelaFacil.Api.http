@@ -59,3 +59,8 @@ Content-Type: application/json
 }
 
 ###
+
+### Apagar aluno com compras e parcelas (só em Development; troque o id) → 204, ou 404 se não existir
+DELETE {{ParcelaFacil.Api_HostAddress}}/api/alunos/999
+
+###
